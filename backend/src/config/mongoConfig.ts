@@ -7,7 +7,7 @@ export const connectMongo = async (): Promise<void> => {
     process.env.MONGO_URI || "mongodb://localhost:27017/backoffice";
   try {
     await mongoose.connect(MONGO_URI);
-    logInfo({ message: `Connected to MongoDB (${MONGO_URI})` });
+    logInfo({ message: "Connected to MongoDB" });
   } catch (error: any) {
     logError({ message: "Failed to connect to MongoDB", error });
     throw error;

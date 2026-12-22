@@ -7,6 +7,7 @@ import session from "express-session";
 import requestlog from "./middleware/requestLog";
 import responseLog from "./middleware/responseLog";
 import cors from "cors";
+import { requireSecret } from "./utils/secrets";
 const RedisStore = require("connect-redis").default;
 
 const app = express();
@@ -30,7 +31,7 @@ let redisStore = new RedisStore({
 app.use(
   session({
     store: redisStore,
-    secret: process.env.SESSION_SECRET || "your-secret",
+    secret: requireSecret("SESSION_SECRET", "your-secret"),
     resave: false,
     saveUninitialized: false,
     cookie: {

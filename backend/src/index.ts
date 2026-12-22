@@ -2,6 +2,7 @@ import "./config/otelConfig"
 import app from './app';
 import * as dotenv from 'dotenv'
 import { connectMongo } from './config/mongoConfig';
+import { assertRequiredSecrets } from './utils/secrets';
 
 dotenv.config();
 
@@ -9,6 +10,7 @@ dotenv.config();
 const PORT = process.env.PORT || 3000;
 
 const start = async () => {
+    assertRequiredSecrets();
     await connectMongo();
     app.listen(PORT, () => {
         console.log(`Server running on http://localhost:${PORT}`);

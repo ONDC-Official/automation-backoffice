@@ -1,9 +1,10 @@
 import jwt from "jsonwebtoken";
 import { IUser } from "../models/User";
+import { requireSecret } from "./secrets";
 
 // Keep the same default as the existing middleware so tokens stay compatible.
 // Read lazily so values from a local .env (loaded via dotenv) are picked up.
-const getSecret = () => process.env.JWT_SECRET || "your_secret_key";
+const getSecret = () => requireSecret("JWT_SECRET", "your_secret_key");
 const getExpiry = () => process.env.JWT_EXPIRY || "8h";
 
 export interface AuthTokenPayload {

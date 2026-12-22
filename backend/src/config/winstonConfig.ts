@@ -4,7 +4,7 @@ import winston from "winston";
 import { LogParams } from "../interfaces/logger";
 
 
-const { combine, timestamp, printf, errors } = winston.format;
+const { combine, timestamp, json, errors } = winston.format;
 
 // Define colors for log levels and messages
 // const levelColors: Record<string, ChalkInstance> = {
@@ -37,8 +37,8 @@ const { combine, timestamp, printf, errors } = winston.format;
 // 	return `${coloredTimestamp} ${coloredtransaction_id}${coloredLevel}: ${coloredMessage} ${coloredStack} ${coloredMeta}`;
 // });
 
-// Determine log level based on environment
-const logLevel = process.env.NODE_ENV === "production" ? "info" : "debug";
+// Debug level writes full request and response bodies, so it is opt-in.
+const logLevel = process.env.LOG_LEVEL || "info";
 
 // Configure Winston logger
 const logger = winston.createLogger({
@@ -46,6 +46,7 @@ const logger = winston.createLogger({
 	format: combine(
 		timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
 		errors({ stack: true }), // Include stack trace in error messages
+		json() // Without a final format every line is printed as "undefined"
 		// logFormat
 	),
 	transports: [

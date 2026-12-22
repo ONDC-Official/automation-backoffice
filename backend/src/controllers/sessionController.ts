@@ -12,6 +12,7 @@ import { getLogsForTransactionId } from "../services/dbService";
 import { logError, logInfo } from "../config/winstonConfig";
 
 const SESSION_EXPIRY = 3600; // 1 hour
+const TRANSACTION_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const COOKIE_OPTIONS = { maxAge: SESSION_EXPIRY, httpOnly: true };
 
 // Helper function to set session cookie
@@ -195,6 +196,11 @@ export const getLogs = async (req: Request, res: Response) => {
 
   if (!transactionId) {
     res.status(400).send({ message: "transactionId is required" });
+    return;
+  }
+
+  if (!TRANSACTION_ID_PATTERN.test(transactionId)) {
+    res.status(400).send({ message: "transactionId is not valid" });
     return;
   }
 
