@@ -4,6 +4,7 @@ import TopBar from "./components/top-bar";
 import LoginPage from "./pages/login";
 import AuthCallback from "./pages/auth-callback";
 import AdminUsersPage from "./pages/admin-users";
+import DomainValidationsPage from "./pages/domain-validations";
 import { Route, Routes, Navigate } from "react-router-dom";
 import NotFoundPage from "./components/ui/not-found";
 import { isAuthenticated, isAdmin } from "./utils/auth";
@@ -53,6 +54,14 @@ function App() {
           <AdminRoute>
             <AdminUsersPage />
           </AdminRoute>
+        }
+      />
+      <Route
+        path="/validations"
+        element={
+          <PrivateRoute>
+            <DomainValidationsPage />
+          </PrivateRoute>
         }
       />
       <Route path="*" element={<NotFoundPage />} />

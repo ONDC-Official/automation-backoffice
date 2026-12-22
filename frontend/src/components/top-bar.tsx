@@ -94,6 +94,14 @@ const TopBar = () => {
               </a>
             </li>
           ))}
+          <li>
+            <button
+              onClick={() => navigate("/validations")}
+              className="text-gray-700 hover:text-blue-500 block py-2"
+            >
+              Validations
+            </button>
+          </li>
           {admin && (
             <li>
               <button
